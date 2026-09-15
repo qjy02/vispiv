@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -919,6 +918,7 @@
         { year: 2025, month: 9, day: 20, message: "Hari Deepavali" },
         { year: 2026, month: 7, day: 24, message: "Melaka Governor Birthday" },
         { year: 2026, month: 7, day: 31, message: "National Day" },
+        { year: 2026, month: 8, day: 1, message: "Hari Raya Replacement" },
         { year: 2026, month: 8, day: 16, message: "Malaysia Day" },
         { year: 2026, month: 10, day: 8, message: "Hari Deepavali" },
         { year: 2026, month: 10, day: 9, message: "Hari Deepavali Replacement" },
@@ -1283,55 +1283,102 @@
         const countdownDiv = document.getElementById("countdown");
         const currentDay = now.getDay();
 
-        const startWorkTime = new Date(now);
-        startWorkTime.setHours(8, 0, 0, 0); // 8:00 AM
-
-        const endWorkTime = new Date(now);
-        endWorkTime.setHours(17, 25, 0, 0); // 5:25 PM
-
-        const lunchStart = new Date(now);
-        lunchStart.setHours(13, 0, 0, 0); // 1:00 PM
-
-        const lunchEnd = new Date(now);
-        lunchEnd.setHours(14, 0, 0, 0); // 2:00 PM
+        // Check if today is a "Saturday Work" day
+        const isSaturdayWorkDay = planDates.some(
+          ({ year, month, day, message }) =>
+            message === "Saturday Work" &&
+            now.getFullYear() === year &&
+            now.getMonth() === month &&
+            now.getDate() === day
+        );
 
         let countdownText;
 
-       if (currentDay === 0 || currentDay === 6) {
-        countdownText = "It's the weekend! 🎉";
-      } else if (now < startWorkTime) {
-        const timeUntilStart = startWorkTime - now;
-        const hours = Math.floor(timeUntilStart / (1000 * 60 * 60));
-        const minutes = Math.floor(
-          (timeUntilStart % (1000 * 60 * 60)) / (1000 * 60)
-        );
-        const seconds = Math.floor((timeUntilStart % (1000 * 60)) / 1000);
-        countdownText = `Work starts in ${hours
-          .toString()
-          .padStart(2, "0")}:${minutes.toString().padStart(2, "0")}:${seconds
-          .toString()
-          .padStart(2, "0")}`;
-      } else if (now >= lunchStart && now <= lunchEnd) {
-        // Check if it's lunch time (1:00 PM - 2:00 PM)
-        const timeUntilLunchEnd = lunchEnd - now;
-        const minutes = Math.floor(timeUntilLunchEnd / (1000 * 60));
-        const seconds = Math.floor((timeUntilLunchEnd % (1000 * 60)) / 1000);
-        countdownText = `Lunch Time 🍱 (${minutes}m ${seconds}s remaining)`;
-      } else if (now >= startWorkTime && now <= endWorkTime) {
-        const timeUntilEnd = endWorkTime - now;
-        const hours = Math.floor(timeUntilEnd / (1000 * 60 * 60));
-        const minutes = Math.floor(
-          (timeUntilEnd % (1000 * 60 * 60)) / (1000 * 60)
-        );
-        const seconds = Math.floor((timeUntilEnd % (1000 * 60)) / 1000);
-        countdownText = `${hours.toString().padStart(2, "0")}:${minutes
-          .toString()
-          .padStart(2, "0")}:${seconds
-          .toString()
-          .padStart(2, "0")} before 5:25pm`;
-      } else {
-        countdownText = "Work ended for today! 🏠";
-      }
+        if (isSaturdayWorkDay) {
+          // Saturday Work Day: 8:00 AM - 12:00 PM
+          const satStartWorkTime = new Date(now);
+          satStartWorkTime.setHours(8, 0, 0, 0);
+
+          const satEndWorkTime = new Date(now);
+          satEndWorkTime.setHours(12, 0, 0, 0);
+
+          if (now < satStartWorkTime) {
+            const timeUntilStart = satStartWorkTime - now;
+            const hrs = Math.floor(timeUntilStart / (1000 * 60 * 60));
+            const mins = Math.floor(
+              (timeUntilStart % (1000 * 60 * 60)) / (1000 * 60)
+            );
+            const secs = Math.floor((timeUntilStart % (1000 * 60)) / 1000);
+            countdownText = `Saturday Work starts in ${hrs
+              .toString()
+              .padStart(2, "0")}:${mins.toString().padStart(2, "0")}:${secs
+              .toString()
+              .padStart(2, "0")}`;
+          } else if (now >= satStartWorkTime && now <= satEndWorkTime) {
+            const timeUntilEnd = satEndWorkTime - now;
+            const hrs = Math.floor(timeUntilEnd / (1000 * 60 * 60));
+            const mins = Math.floor(
+              (timeUntilEnd % (1000 * 60 * 60)) / (1000 * 60)
+            );
+            const secs = Math.floor((timeUntilEnd % (1000 * 60)) / 1000);
+            countdownText = `${hrs.toString().padStart(2, "0")}:${mins
+              .toString()
+              .padStart(2, "0")}:${secs
+              .toString()
+              .padStart(2, "0")} before 12:00pm (Saturday Work)`;
+          } else {
+            countdownText = "Saturday Work ended! 🏠";
+          }
+        } else if (currentDay === 0 || currentDay === 6) {
+          // Normal weekend (Sunday or non-work Saturday)
+          countdownText = "It's the weekend! 🎉";
+        } else {
+          // Normal weekday (Monday - Friday)
+          const startWorkTime = new Date(now);
+          startWorkTime.setHours(8, 0, 0, 0);
+
+          const endWorkTime = new Date(now);
+          endWorkTime.setHours(17, 25, 0, 0);
+
+          const lunchStart = new Date(now);
+          lunchStart.setHours(13, 0, 0, 0);
+
+          const lunchEnd = new Date(now);
+          lunchEnd.setHours(14, 0, 0, 0);
+
+          if (now < startWorkTime) {
+            const timeUntilStart = startWorkTime - now;
+            const hrs = Math.floor(timeUntilStart / (1000 * 60 * 60));
+            const mins = Math.floor(
+              (timeUntilStart % (1000 * 60 * 60)) / (1000 * 60)
+            );
+            const secs = Math.floor((timeUntilStart % (1000 * 60)) / 1000);
+            countdownText = `Work starts in ${hrs
+              .toString()
+              .padStart(2, "0")}:${mins.toString().padStart(2, "0")}:${secs
+              .toString()
+              .padStart(2, "0")}`;
+          } else if (now >= lunchStart && now <= lunchEnd) {
+            const timeUntilLunchEnd = lunchEnd - now;
+            const mins = Math.floor(timeUntilLunchEnd / (1000 * 60));
+            const secs = Math.floor((timeUntilLunchEnd % (1000 * 60)) / 1000);
+            countdownText = `Lunch Time 🍱 (${mins}m ${secs}s remaining)`;
+          } else if (now >= startWorkTime && now <= endWorkTime) {
+            const timeUntilEnd = endWorkTime - now;
+            const hrs = Math.floor(timeUntilEnd / (1000 * 60 * 60));
+            const mins = Math.floor(
+              (timeUntilEnd % (1000 * 60 * 60)) / (1000 * 60)
+            );
+            const secs = Math.floor((timeUntilEnd % (1000 * 60)) / 1000);
+            countdownText = `${hrs.toString().padStart(2, "0")}:${mins
+              .toString()
+              .padStart(2, "0")}:${secs
+              .toString()
+              .padStart(2, "0")} before 5:25pm`;
+          } else {
+            countdownText = "Work ended for today! 🏠";
+          }
+        }
 
         countdownDiv.textContent = countdownText;
         requestAnimationFrame(update);
