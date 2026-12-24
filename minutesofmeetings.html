@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="Vispiv.png" type="image/png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600&display=swap" rel="stylesheet" />
+  <title>Minutes of Meeting</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Quicksand", Verdana, sans-serif;
+      margin: 0;
+      padding: 24px;
+      background-color: #2c3e50;
+      color: #f4f7fb;
+    }
+
+    .container {
+      width: min(100%, 1440px);
+      margin: 0 auto;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      vertical-align: center;
+      background-color: #34495e;
+      padding: 10px 20px;
+      border-radius: 10px;
+    }
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      padding: 10px;
+      font-weight: bold;
+    }
+    .navbar a:hover {
+      background-color: #007bff;
+      border-radius: 5px;
+    }
+    .navbar .menu-icon {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+    }
+    .navbar-links {
+      display: flex;
+      gap: 15px;
+    }
+    .navbar a.active {
+      background-color: #04366d;
+      border-radius: 5px;
+    }
+    .vispiv-container {
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+      color: #fff;
+      margin-left: 5px;
+    }
+    .vispiv-container a:hover {
+      background: none;
+      border-radius: 0;
+    }
+    .vispiv-icon {
+      margin-right: 10px;
+      width: 60px;
+      height: auto;
+    }
+
+    .mom-header {
+      background-color: #34495e;
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .mom-header h1 {
+      color: #fff;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .action-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      padding: 10px 18px;
+      font-family: "Quicksand", Verdana, sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,.16);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 9px rgba(0,0,0,.22); }
+    .btn:active { transform: translateY(0); }
+    .btn.primary { background-color: #007bff; color: white; }
+    .btn.primary:hover { background-color: #0056b3; }
+    .btn.success { background-color: #28a745; color: white; }
+    .btn.success:hover { background-color: #218838; }
+    .btn.warning { background-color: #e5a13b; color: #fff; }
+    .btn.warning:hover { background-color: #d18b25; }
+    .btn.secondary { background-color: #6c757d; color: white; }
+    .btn.secondary:hover { background-color: #5a6268; }
+    .btn.danger { background-color: #dc3545; color: white; }
+    .btn.danger:hover { background-color: #c82333; }
+    .btn.small { padding: 8px 12px; font-size: 12px; }
+
+    .form-panel {
+      width: 100%;
+      border: 1px solid #496176;
+      padding: clamp(16px, 2.5vw, 30px);
+      border-radius: 14px;
+      background-color: #34495e;
+      box-shadow: 0 8px 24px rgba(0,0,0,.14);
+      position: relative;
+    }
+
+    .form-section { margin-bottom: 30px; }
+    .form-section:last-child { margin-bottom: 0; }
+    .form-section h3 {
+      color: #fff;
+      font-size: 16px;
+      margin: 0 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #526a80;
+      letter-spacing: .2px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e0eaf3;
+      letter-spacing: .45px;
+    }
+
+    .field input,
+    .field textarea,
+    .field select,
+    .inline-input {
+      display: block;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 44px;
+      padding: 11px 13px;
+      border: 1px solid #cbd5df;
+      border-radius: 8px;
+      background-color: #fff;
+      color: #263442;
+      font-family: "Quicksand", Verdana, sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.45;
+      outline: none;
+      box-shadow: none;
+      transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+
+    .field input:hover,
+    .field textarea:hover,
+    .field select:hover,
+    .inline-input:hover { border-color: #91a8bd; }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus,
+    .inline-input:focus {
+      border-color: #5dade2;
+      box-shadow: 0 0 0 3px rgba(93,173,226,.2);
+      background-color: #fff;
+    }
+
+    .field textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .field input::placeholder,
+    .field textarea::placeholder,
+    .inline-input::placeholder {
+      color: #8996a3;
+      font-family: "Quicksand", Verdana, sans-serif;
+      font-weight: 500;
+      opacity: 1;
+    }
+
+    .repeat-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .repeat-card {
+      border: 1px solid #526a80;
+      border-radius: 11px;
+      padding: 16px;
+      background-color: #3b536a;
+    }
+    .repeat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .repeat-top strong {
+      font-size: 14px;
+      color: #fff;
+    }
+    .repeat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+    .repeat-grid .wide { grid-column: 1 / -1; }
+
+    .repeat-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+    .repeat-field label {
+      color: #dce8f2;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .25px;
+    }
+    .repeat-field textarea.inline-input {
+      min-height: 104px;
+      resize: vertical;
+    }
+    .repeat-field textarea.inline-input.tall { min-height: 145px; }
+
+    .empty-note {
+      color: #9aa9b8;
+      text-align: center;
+      padding: 8px;
+      font-style: italic;
+      font-size: 13px;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.show {
+      display: flex;
+    }
+    .modal {
+      background-color: #34495e;
+      border: 1px solid #4a6278;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      width: 100%;
+      max-width: 800px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid #4a6278;
+      background-color: #2f4256;
+    }
+    .modal-header h2 {
+      margin: 0;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .modal-header .close-btn {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 5px;
+      transition: background-color 0.2s;
+    }
+    .modal-header .close-btn:hover {
+      background-color: #4a6278;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 20px;
+      border-top: 1px solid #4a6278;
+      background-color: #2f4256;
+    }
+
+    .preview-content h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin: 0 0 12px 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #5dade2;
+    }
+    .preview-meta {
+      background-color: #3b536a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      border-left: 4px solid #5dade2;
+      color: #e0f7fa;
+    }
+    .preview-meta strong {
+      color: #fff;
+    }
+    .preview-section {
+      margin-bottom: 16px;
+    }
+    .preview-section h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #5dade2;
+      margin: 0 0 6px 0;
+      border-left: 4px solid #5dade2;
+      padding-left: 9px;
+    }
+    .preview-section p {
+      margin: 0;
+      padding: 8px 12px;
+      background-color: #2c3e50;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+      font-weight: 600;
+      color: #e0f7fa;
+      font-size: 13px;
+    }
+    .preview-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+    .preview-content th {
+      background-color: #2c3e50;
+      color: #5dade2;
+      font-weight: 700;
+      padding: 7px 9px;
+      text-align: left;
+    }
+    .preview-content td {
+      padding: 7px 9px;
+      border-bottom: 1px solid #52677b;
+      background-color: #3b536a;
+      color: #e0f7fa;
+    }
+    .preview-content tr:nth-child(even) td {
+      background-color: #34495e;
+    }
+    .preview-content .empty-note {
+      color: #9aa9b8;
+      font-style: italic;
+      padding: 10px;
+      text-align: center;
+      background-color: #2c3e50;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .preview-content .doc-footer {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid #52677b;
+      text-align: center;
+      font-size: 12px;
+      color: #9aa9b8;
+    }
+
+    #scrollToTopBtn {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      background: linear-gradient(135deg, #1a3a6d, #2e5a9a);
+      border: 1px solid #203454;
+      color: white;
+      border-radius: 10px;
+      width: 35px;
+      height: 35px;
+      font-size: 20px;
+      cursor: pointer;
+      outline: none;
+      box-shadow: 3px 3px 5px #203454, -1px -1px 2px rgba(0, 0, 0, 0.2);
+      transition: all 0.2s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #scrollToTopBtn:hover {
+      background: linear-gradient(135deg, #204a7d, #3b6db1);
+      box-shadow: 4px 4px 6px #1a2c4a, -1px -1px 2px rgba(0, 0, 0, 0.3);
+      transform: translateY(-2px);
+    }
+    #scrollToTopBtn:active {
+      transform: translateY(2px);
+      box-shadow: inset 2px 2px 4px #1a2c4a;
+    }
+    #scrollToTopBtn::before {
+      content: "\2B06";
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: #1f2d3a;
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 9px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: 0.25s;
+      pointer-events: none;
+      z-index: 1100;
+      font-weight: 600;
+      font-size: 13px;
+      font-family: "Quicksand", Verdana, sans-serif;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1000px) {
+      .navbar .vispiv-container {
+        display: flex;
+      }
+      .navbar-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+      }
+      .navbar .menu-icon {
+        display: block;
+      }
+      .navbar.active .navbar-links {
+        display: grid;
+      }
+      .navbar.active .vispiv-container {
+        display: none;
+      }
+    }
+
+    @media (max-width: 920px) {
+      #scrollToTopBtn {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .field.full {
+        grid-column: auto;
+      }
+      .repeat-grid {
+        grid-template-columns: 1fr;
+      }
+      .repeat-grid .wide {
+        grid-column: auto;
+      }
+      .mom-header {
+        justify-content: center;
+      }
+      .action-buttons {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 1000px) {
+      body { padding: 16px; }
+      .navbar { flex-wrap: wrap; }
+      .navbar .vispiv-container { display: flex; }
+      .navbar-links { display: none; flex-direction: column; width: 100%; }
+      .navbar .menu-icon { display: block; }
+      .navbar.active .navbar-links { display: grid; }
+      .navbar.active .vispiv-container { display: none; }
+    }
+
+    @media (max-width: 680px) {
+      body { padding: 10px; }
+      .form-grid,
+      .repeat-grid { grid-template-columns: minmax(0, 1fr); }
+      .field.full,
+      .repeat-grid .wide { grid-column: auto; }
+      .mom-header { align-items: stretch; }
+      .action-buttons { width: 100%; }
+      .action-buttons .btn { flex: 1 1 calc(50% - 8px); }
+      .form-panel { padding: 16px 12px; }
+      .repeat-card { padding: 13px; }
+      .repeat-top { align-items: flex-start; }
+      .modal-overlay { padding: 10px; }
+      .modal-body { padding: 14px; }
+      .modal-footer { flex-wrap: wrap; }
+    }
+
+    @media print {
+      body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .navbar,
+      .mom-header,
+      .form-panel,
+      #scrollToTopBtn,
+      .action-buttons,
+      footer,
+      .toast,
+      .modal-overlay {
+        display: none !important;
+      }
+      .container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .preview-content {
+        color: #000 !important;
+      }
+      .preview-content h2 {
+        color: #000 !important;
+        border-bottom: 2px solid #000 !important;
+      }
+      .preview-meta {
+        background: #f0f0f0 !important;
+        border-left: 3px solid #000 !important;
+        color: #000 !important;
+      }
+      .preview-meta strong {
+        color: #000 !important;
+      }
+      .preview-section h3 {
+        color: #000 !important;
+      }
+      .preview-section p {
+        background: #fff !important;
+        border: 1px solid #ccc !important;
+        color: #000 !important;
+      }
+      .preview-content th {
+        background: #f0f0f0 !important;
+        color: #000 !important;
+      }
+      .preview-content td {
+        background: #fff !important;
+        color: #000 !important;
+        border-bottom: 1px solid #ccc !important;
+      }
+      .preview-content .empty-note {
+        background: #f0f0f0 !important;
+        color: #666 !important;
+      }
+      .preview-content .doc-footer {
+        color: #666 !important;
+      }
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="navbar">
+      <div class="navbar-links">
+        <a href="jsonformatter.html">Json Formatter</a>
+        <a href="jsongrid.html">Json2Grid</a>
+        <a href="datafixer.html">Data Fixer</a>
+        <a href="text_viewer_pdf.html">Text File Viewer</a>
+        <a href="qrcodereader.html">QR Code Reader</a>
+        <a href="calendar_view.html">Vispiv Calendar</a>
+        <a href="diffchecker.html">Diff Checker</a>
+        <a href="wish_checkout.html">Wishlist and Checkout List</a>
+      </div>
+      <div>
+        <div class="vispiv-container">
+          <a href="index.html" style="text-decoration: none">
+            <img src="Vispiv.png" alt="Vispiv Icon" class="vispiv-icon" />
+          </a>
+          <span>Vispiv Help Tools</span>
+        </div>
+      </div>
+      <i class="fas fa-bars menu-icon" onclick="toggleMenu()"></i>
+    </div>
+
+    <div class="mom-header">
+      <h1>Minutes of Meeting</h1>
+      <div class="action-buttons">
+        <button class="btn primary" onclick="openPreviewDialog()">
+          <i class="fas fa-eye"></i> Preview
+        </button>
+        <button class="btn success" onclick="exportToPDF()">
+          <i class="fas fa-file-pdf"></i> Export PDF
+        </button>
+        <button class="btn warning" onclick="printPreview()">
+          <i class="fas fa-print"></i> Print
+        </button>
+        <button class="btn secondary" onclick="clearForm()">
+          <i class="fas fa-eraser"></i> Clear Form
+        </button>
+      </div>
+    </div>
+
+    <div class="form-panel">
+      <div class="form-section">
+        <h3>01 · Meeting Information</h3>
+        <div class="form-grid">
+          <div class="field full">
+            <label>MEETING TITLE *</label>
+            <input type="text" id="meetingTitle" placeholder="e.g. Monthly Operations Meeting" />
+          </div>
+          <div class="field">
+            <label>REFERENCE NUMBER</label>
+            <input type="text" id="reference" placeholder="Auto-generated if blank" />
+          </div>
+          <div class="field">
+            <label>MEETING TYPE</label>
+            <select id="meetingType">
+              <option value="">— Select —</option>
+              <option>General Meeting</option>
+              <option>Project Meeting</option>
+              <option>Management Meeting</option>
+              <option>Team Meeting</option>
+              <option>Review Meeting</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>DATE *</label>
+            <input type="date" id="meetingDate" />
+          </div>
+          <div class="field">
+            <label>TIME</label>
+            <input type="text" id="meetingTime" placeholder="e.g. 10:00 AM – 11:30 AM" />
+          </div>
+          <div class="field">
+            <label>VENUE / PLATFORM</label>
+            <input type="text" id="venue" placeholder="Meeting room or online platform" />
+          </div>
+          <div class="field">
+            <label>CHAIRPERSON</label>
+            <input type="text" id="chairperson" placeholder="Name of chairperson" />
+          </div>
+          <div class="field">
+            <label>MINUTES PREPARED BY</label>
+            <input type="text" id="preparedBy" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label>STATUS</label>
+            <select id="status">
+              <option value="Draft">Draft</option>
+              <option value="Final">Final</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>NEXT MEETING</label>
+            <input type="date" id="nextMeeting" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h3>02 · Attendance</h3>
+        <div class="repeat-list" id="attendeeList"></div>
+        <button class="btn small" onclick="addAttendee()">
+          <i class="fas fa-plus"></i> Add Attendee
+        </button>
+      </div>
+
+      <div class="form-section">
+        <h3>03 · Agenda & Discussion</h3>
+        <div class="repeat-list" id="agendaList"></div>
+        <button class="btn small" onclick="addAgenda()">
+          <i class="fas fa-plus"></i> Add Agenda Item
+        </button>
+      </div>
+
+      <div class="form-section">
+        <h3>04 · Action Items</h3>
+        <div class="repeat-list" id="actionList"></div>
+        <button class="btn small" onclick="addAction()">
+          <i class="fas fa-plus"></i> Add Action Item
+        </button>
+      </div>
+
+      <div class="form-section">
+        <h3>05 · Additional Notes</h3>
+        <div class="field">
+          <label>GENERAL REMARKS / CLOSING NOTES</label>
+          <textarea id="remarks" placeholder="Any other notes, closing remarks or information..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 20px">
+      <footer style="text-align: center; color: white;">
+        <span>Copyright © 2024 Vispiv Collectives</span>
+      </footer>
+    </div>
+  </div>
+
+  <div id="previewModal" class="modal-overlay">
+    <div class="modal">
+      <div class="modal-header">
+        <h2><i class="fas fa-file-alt" style="margin-right:8px;"></i>Meeting Minutes Preview</h2>
+        <button class="close-btn" onclick="closePreviewDialog()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="previewContent" class="preview-content"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn success" onclick="exportToPDF()">
+          <i class="fas fa-file-pdf"></i> Export PDF
+        </button>
+        <button class="btn warning" onclick="printPreview()">
+          <i class="fas fa-print"></i> Print
+        </button>
+        <button class="btn secondary" onclick="closePreviewDialog()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <button onclick="scrollToTop()" id="scrollToTopBtn" title="Go to top"></button>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let attendees = [];
+    let agendas = [];
+    let actions = [];
+
+    function uid() {
+      return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+    }
+
+    function esc(v = '') {
+      return String(v).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function fmtDate(d) {
+      if (!d) return '—';
+      return new Date(d + 'T00:00:00').toLocaleDateString(undefined, {
+        day: '2-digit', month: 'short', year: 'numeric'
+      });
+    }
+
+    function addAttendee(data = {}) {
+      attendees.push({
+        id: uid(),
+        name: data.name || '',
+        department: data.department || '',
+        attendance: data.attendance || 'Present'
+      });
+      renderAttendees();
+    }
+
+    function renderAttendees() {
+      const list = document.getElementById('attendeeList');
+      if (!attendees.length) {
+        list.innerHTML = '<div class="empty-note">No attendees yet. Click "Add Attendee".</div>';
+        return;
+      }
+      list.innerHTML = attendees.map((a, i) => `
+        <div class="repeat-card">
+          <div class="repeat-top">
+            <strong>Attendee ${i + 1}</strong>
+            <button class="btn small danger" onclick="removeAttendee('${a.id}')">Remove</button>
+          </div>
+          <div class="repeat-grid">
+            <div class="repeat-field">
+              <label>FULL NAME</label>
+              <input class="inline-input" placeholder="Enter attendee's name" value="${esc(a.name)}"
+                oninput="attendees[${i}].name = this.value" />
+            </div>
+            <div class="repeat-field">
+              <label>DEPARTMENT / ORGANISATION</label>
+              <input class="inline-input" placeholder="Enter department or organisation" value="${esc(a.department)}"
+                oninput="attendees[${i}].department = this.value" />
+            </div>
+            <div class="repeat-field">
+              <label>ATTENDANCE</label>
+              <select class="inline-input" onchange="attendees[${i}].attendance = this.value">
+                <option ${a.attendance === 'Present' ? 'selected' : ''}>Present</option>
+                <option ${a.attendance === 'Apology' ? 'selected' : ''}>Apology</option>
+                <option ${a.attendance === 'Absent' ? 'selected' : ''}>Absent</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removeAttendee(id) {
+      attendees = attendees.filter(a => a.id !== id);
+      renderAttendees();
+    }
+
+    function addAgenda(data = {}) {
+      agendas.push({
+        id: uid(),
+        topic: data.topic || '',
+        discussion: data.discussion || '',
+        decision: data.decision || '',
+        notes: data.notes || ''
+      });
+      renderAgendas();
+    }
+
+    function renderAgendas() {
+      const list = document.getElementById('agendaList');
+      if (!agendas.length) {
+        list.innerHTML = '<div class="empty-note">No agenda items yet. Click "Add Agenda Item".</div>';
+        return;
+      }
+      list.innerHTML = agendas.map((a, i) => `
+        <div class="repeat-card">
+          <div class="repeat-top">
+            <strong>Agenda ${i + 1}</strong>
+            <button class="btn small danger" onclick="removeAgenda('${a.id}')">Remove</button>
+          </div>
+          <div class="repeat-grid">
+            <div class="repeat-field wide">
+              <label>AGENDA TOPIC</label>
+              <input class="inline-input" placeholder="What is this agenda item about?" value="${esc(a.topic)}"
+                oninput="agendas[${i}].topic = this.value" />
+            </div>
+            <div class="repeat-field wide">
+              <label>DISCUSSION DETAILS</label>
+              <textarea class="inline-input tall" placeholder="Write the key points discussed, updates and relevant details..."
+                oninput="agendas[${i}].discussion = this.value">${esc(a.discussion)}</textarea>
+            </div>
+            <div class="repeat-field">
+              <label>DECISION / RESOLUTION</label>
+              <textarea class="inline-input" placeholder="Record the agreed decision or resolution..."
+                oninput="agendas[${i}].decision = this.value">${esc(a.decision)}</textarea>
+            </div>
+            <div class="repeat-field">
+              <label>ADDITIONAL NOTES</label>
+              <textarea class="inline-input" placeholder="Add any supporting notes..."
+                oninput="agendas[${i}].notes = this.value">${esc(a.notes)}</textarea>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removeAgenda(id) {
+      if (agendas.length <= 1) {
+        toast('Keep at least one agenda item.');
+        return;
+      }
+      agendas = agendas.filter(a => a.id !== id);
+      renderAgendas();
+    }
+
+    function addAction(data = {}) {
+      actions.push({
+        id: uid(),
+        task: data.task || '',
+        owner: data.owner || '',
+        due: data.due || '',
+        priority: data.priority || 'Normal',
+        status: data.status || 'Pending'
+      });
+      renderActions();
+    }
+
+    function renderActions() {
+      const list = document.getElementById('actionList');
+      if (!actions.length) {
+        list.innerHTML = '<div class="empty-note">No action items yet. Click "Add Action Item".</div>';
+        return;
+      }
+      list.innerHTML = actions.map((a, i) => `
+        <div class="repeat-card">
+          <div class="repeat-top">
+            <strong>Action ${i + 1}</strong>
+            <button class="btn small danger" onclick="removeAction('${a.id}')">Remove</button>
+          </div>
+          <div class="repeat-grid">
+            <div class="repeat-field wide">
+              <label>ACTION REQUIRED</label>
+              <input class="inline-input" placeholder="Describe the task or follow-up required" value="${esc(a.task)}"
+                oninput="actions[${i}].task = this.value" />
+            </div>
+            <div class="repeat-field">
+              <label>PERSON RESPONSIBLE</label>
+              <input class="inline-input" placeholder="Enter person in charge" value="${esc(a.owner)}"
+                oninput="actions[${i}].owner = this.value" />
+            </div>
+            <div class="repeat-field">
+              <label>DUE DATE</label>
+              <input class="inline-input" type="date" value="${esc(a.due)}"
+                onchange="actions[${i}].due = this.value" />
+            </div>
+            <div class="repeat-field">
+              <label>PRIORITY</label>
+              <select class="inline-input" onchange="actions[${i}].priority = this.value">
+                <option ${a.priority === 'Low' ? 'selected' : ''}>Low</option>
+                <option ${a.priority === 'Normal' ? 'selected' : ''}>Normal</option>
+                <option ${a.priority === 'High' ? 'selected' : ''}>High</option>
+              </select>
+            </div>
+            <div class="repeat-field">
+              <label>STATUS</label>
+              <select class="inline-input" onchange="actions[${i}].status = this.value">
+                <option ${a.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option ${a.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                <option ${a.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function removeAction(id) {
+      actions = actions.filter(a => a.id !== id);
+      renderActions();
+    }
+
+    function getFormData() {
+      return {
+        title: document.getElementById('meetingTitle').value.trim(),
+        reference: document.getElementById('reference').value.trim(),
+        meetingType: document.getElementById('meetingType').value,
+        date: document.getElementById('meetingDate').value,
+        time: document.getElementById('meetingTime').value.trim(),
+        venue: document.getElementById('venue').value.trim(),
+        chair: document.getElementById('chairperson').value.trim(),
+        secretary: document.getElementById('preparedBy').value.trim(),
+        status: document.getElementById('status').value,
+        nextMeeting: document.getElementById('nextMeeting').value,
+        remarks: document.getElementById('remarks').value.trim(),
+        attendees: attendees.map(a => ({ ...a })),
+        agendas: agendas.map(a => ({ ...a })),
+        actions: actions.map(a => ({ ...a }))
+      };
+    }
+
+    function buildPreviewHtml() {
+      const m = getFormData();
+
+      const title = m.title || '(Meeting title not set)';
+      const ref = m.reference || 'MOM-' + new Date().getFullYear() + '-___';
+      const statusLabel = m.status || 'Draft';
+
+      const metaParts = [];
+      if (m.date) metaParts.push(`<strong>Date:</strong> ${fmtDate(m.date)}`);
+      if (m.time) metaParts.push(`<strong>Time:</strong> ${esc(m.time)}`);
+      if (m.venue) metaParts.push(`<strong>Venue:</strong> ${esc(m.venue)}`);
+      if (m.chair) metaParts.push(`<strong>Chairperson:</strong> ${esc(m.chair)}`);
+      if (m.secretary) metaParts.push(`<strong>Prepared by:</strong> ${esc(m.secretary)}`);
+      const metaHtml = metaParts.length
+        ? `<div class="preview-meta">${metaParts.join(' &nbsp;|&nbsp; ')}</div>`
+        : '';
+
+      const attendeeRows = m.attendees
+        .filter(a => a.name || a.department)
+        .map((a, i) => `<tr>
+          <td>${i + 1}</td>
+          <td>${esc(a.name || '—')}</td>
+          <td>${esc(a.department || '—')}</td>
+          <td>${esc(a.attendance)}</td>
+        </tr>`).join('');
+      const attendeeSection = attendeeRows
+        ? `<table><thead><tr><th style="width:6%">No.</th><th>Name</th><th>Department / Organisation</th><th>Attendance</th></tr></thead><tbody>${attendeeRows}</tbody></table>`
+        : '<div class="empty-note">No attendees recorded.</div>';
+
+      const agendaItems = m.agendas
+        .filter(a => a.topic || a.discussion || a.decision || a.notes)
+        .map((a, i) => {
+          const parts = [];
+          if (a.discussion) parts.push(`<p><strong>Discussion:</strong> ${esc(a.discussion)}</p>`);
+          if (a.decision) parts.push(`<p><strong>Decision / Resolution:</strong> ${esc(a.decision)}</p>`);
+          if (a.notes) parts.push(`<p><strong>Notes:</strong> ${esc(a.notes)}</p>`);
+          return `<div class="preview-section" style="margin-bottom:10px;">
+            <h3>${i + 1}. ${esc(a.topic || 'Agenda item')}</h3>
+            ${parts.join('') || '<p>—</p>'}
+          </div>`;
+        }).join('');
+      const agendaSection = agendaItems || '<div class="empty-note">No agenda items recorded.</div>';
+
+      const actionRows = m.actions
+        .filter(a => a.task)
+        .map((a, i) => `<tr>
+          <td>${i + 1}</td>
+          <td>${esc(a.task)}</td>
+          <td>${esc(a.owner || '—')}</td>
+          <td>${fmtDate(a.due)}</td>
+          <td>${esc(a.priority)}</td>
+          <td>${esc(a.status)}</td>
+        </tr>`).join('');
+      const actionSection = actionRows
+        ? `<table><thead><tr><th>No.</th><th>Action Required</th><th>Person Responsible</th><th>Due Date</th><th>Priority</th><th>Status</th></tr></thead><tbody>${actionRows}</tbody></table>`
+        : '<div class="empty-note">No action items recorded.</div>';
+
+      const remarksSection = m.remarks
+        ? `<div class="preview-section">
+            <h3><i class="fas fa-pen"></i> Additional Notes</h3>
+            <p>${esc(m.remarks)}</p>
+          </div>`
+        : '';
+
+      const nextSection = m.nextMeeting
+        ? `<div class="preview-section">
+            <h3><i class="fas fa-calendar-alt"></i> Next Meeting</h3>
+            <p>${fmtDate(m.nextMeeting)}</p>
+          </div>`
+        : '';
+
+      return `
+        <h2><i class="fas fa-clipboard-check" style="margin-right:8px; color:#5dade2;"></i>${esc(title)}</h2>
+        <div style="font-size:12px; color:#9aa9b8; margin-bottom:10px;">
+          <strong>Reference:</strong> ${esc(ref)} &nbsp;|&nbsp;
+          <strong>Status:</strong> ${esc(statusLabel)}
+        </div>
+        ${metaHtml}
+
+        <div class="preview-section">
+          <h3><i class="fas fa-users"></i> Attendance</h3>
+          ${attendeeSection}
+        </div>
+
+        <div class="preview-section">
+          <h3><i class="fas fa-list-ul"></i> Agenda & Discussion</h3>
+          ${agendaSection}
+        </div>
+
+        <div class="preview-section">
+          <h3><i class="fas fa-tasks"></i> Action Items</h3>
+          ${actionSection}
+        </div>
+
+        ${remarksSection}
+        ${nextSection}
+
+        <div class="doc-footer">
+          <i class="fas fa-check-circle" style="color:#28a745;"></i>
+          Minutes generated via Vispiv Help Tools
+        </div>
+      `;
+    }
+
+    function openPreviewDialog() {
+      const m = getFormData();
+      if (!m.title || !m.date) {
+        alert('Please enter the meeting title and date before previewing.');
+        return;
+      }
+      document.getElementById('previewContent').innerHTML = buildPreviewHtml();
+      document.getElementById('previewModal').classList.add('show');
+    }
+
+    function closePreviewDialog() {
+      document.getElementById('previewModal').classList.remove('show');
+    }
+
+    document.getElementById('previewModal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closePreviewDialog();
+      }
+    });
+
+    function clearForm() {
+      if (!confirm('Clear all fields? Unsaved changes will be lost.')) return;
+
+      document.getElementById('meetingTitle').value = '';
+      document.getElementById('reference').value = '';
+      document.getElementById('meetingType').value = '';
+      document.getElementById('meetingDate').value = '';
+      document.getElementById('meetingTime').value = '';
+      document.getElementById('venue').value = '';
+      document.getElementById('chairperson').value = '';
+      document.getElementById('preparedBy').value = '';
+      document.getElementById('status').value = 'Draft';
+      document.getElementById('nextMeeting').value = '';
+      document.getElementById('remarks').value = '';
+
+      attendees = [];
+      agendas = [];
+      actions = [];
+      renderAttendees();
+      renderAgendas();
+      renderActions();
+      toast('Form cleared.');
+    }
+
+    function exportToPDF() {
+      const m = getFormData();
+      if (!m.title || !m.date) {
+        alert('Please enter the meeting title and date before exporting.');
+        return;
+      }
+      document.getElementById('previewContent').innerHTML = buildPreviewHtml();
+      window.print();
+    }
+
+    function printPreview() {
+      exportToPDF();
+    }
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    window.onscroll = function () {
+      if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+        document.getElementById('scrollToTopBtn').style.display = 'flex';
+      } else {
+        document.getElementById('scrollToTopBtn').style.display = 'none';
+      }
+    };
+
+    function toggleMenu() {
+      document.querySelector('.navbar').classList.toggle('active');
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      addAttendee({});
+      addAgenda({});
+      addAction({});
+    });
+  </script>
+</body>
+</html>
