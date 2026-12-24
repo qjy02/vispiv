@@ -276,6 +276,7 @@
       font-size: 13px;
     }
 
+    /* ---------- Modal shell ---------- */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -295,8 +296,8 @@
       border-radius: 10px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
       width: 100%;
-      max-width: 800px;
-      max-height: 90vh;
+      max-width: 900px;
+      max-height: 92vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -332,6 +333,7 @@
       padding: 20px;
       overflow-y: auto;
       flex: 1;
+      background-color: #2c3e50;
     }
     .modal-footer {
       display: flex;
@@ -342,86 +344,228 @@
       background-color: #2f4256;
     }
 
-    .preview-content h2 {
-      font-size: 20px;
-      font-weight: 700;
-      color: #fff;
-      margin: 0 0 12px 0;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #5dade2;
-    }
-    .preview-meta {
-      background-color: #3b536a;
-      padding: 10px 14px;
-      border-radius: 8px;
-      margin-bottom: 16px;
-      font-size: 13px;
-      border-left: 4px solid #5dade2;
-      color: #e0f7fa;
-    }
-    .preview-meta strong {
-      color: #fff;
-    }
-    .preview-section {
-      margin-bottom: 16px;
-    }
-    .preview-section h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: #5dade2;
-      margin: 0 0 6px 0;
-      border-left: 4px solid #5dade2;
-      padding-left: 9px;
-    }
-    .preview-section p {
-      margin: 0;
-      padding: 8px 12px;
-      background-color: #2c3e50;
-      border-radius: 6px;
-      white-space: pre-wrap;
+    /* ---------- Professional document template ---------- */
+    .preview-content {
+      background: #ffffff;
+      color: #111111;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 44px 48px 40px;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 12.5px;
       line-height: 1.5;
-      font-weight: 600;
-      color: #e0f7fa;
-      font-size: 13px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
     }
-    .preview-content table {
+
+    .doc-letterhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #111;
+    }
+    .doc-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .doc-brand img {
+      width: 42px;
+      height: auto;
+    }
+    .doc-brand-text {
+      font-family: "Quicksand", Verdana, sans-serif;
+      line-height: 1.2;
+    }
+    .doc-brand-text strong {
+      display: block;
+      font-size: 14px;
+      letter-spacing: .3px;
+    }
+    .doc-brand-text span {
+      display: block;
+      font-size: 10px;
+      color: #555;
+    }
+    .doc-docref {
+      text-align: right;
+      font-size: 11px;
+      color: #333;
+      line-height: 1.45;
+    }
+    .doc-docref strong {
+      color: #111;
+    }
+
+    .doc-title {
+      text-align: center;
+      margin: 22px 0 4px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+    .doc-subtitle {
+      text-align: center;
+      font-size: 12px;
+      color: #444;
+      margin-bottom: 18px;
+    }
+
+    .doc-section {
+      margin-top: 22px;
+    }
+    .doc-section-title {
+      font-family: "Quicksand", Verdana, sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: #111;
+      margin: 0 0 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #111;
+    }
+
+    .doc-meta-table,
+    .doc-table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 8px;
       font-size: 12px;
     }
-    .preview-content th {
-      background-color: #2c3e50;
-      color: #5dade2;
+    .doc-meta-table td {
+      padding: 5px 8px;
+      border: 1px solid #bbb;
+      vertical-align: top;
+    }
+    .doc-meta-table td.k {
+      width: 26%;
+      background: #f2f2f2;
+      font-family: "Quicksand", Verdana, sans-serif;
       font-weight: 700;
-      padding: 7px 9px;
+      font-size: 10.5px;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      color: #222;
+    }
+
+    .doc-table th {
+      background: #efefef;
+      border: 1px solid #999;
+      padding: 6px 8px;
       text-align: left;
+      font-family: "Quicksand", Verdana, sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      color: #111;
     }
-    .preview-content td {
-      padding: 7px 9px;
-      border-bottom: 1px solid #52677b;
-      background-color: #3b536a;
-      color: #e0f7fa;
+    .doc-table td {
+      border: 1px solid #bbb;
+      padding: 6px 8px;
+      vertical-align: top;
+      color: #111;
     }
-    .preview-content tr:nth-child(even) td {
-      background-color: #34495e;
+    .doc-table tbody tr:nth-child(even) td {
+      background: #fafafa;
     }
-    .preview-content .empty-note {
-      color: #9aa9b8;
-      font-style: italic;
-      padding: 10px;
-      text-align: center;
-      background-color: #2c3e50;
-      border-radius: 6px;
-      font-size: 13px;
+    .doc-table .center { text-align: center; }
+    .doc-table .nowrap { white-space: nowrap; }
+
+    .doc-agenda-item {
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #ccc;
+      page-break-inside: avoid;
     }
-    .preview-content .doc-footer {
-      margin-top: 18px;
-      padding-top: 10px;
-      border-top: 1px solid #52677b;
-      text-align: center;
+    .doc-agenda-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .doc-agenda-head {
+      font-family: "Quicksand", Verdana, sans-serif;
       font-size: 12px;
-      color: #9aa9b8;
+      font-weight: 700;
+      color: #111;
+      margin: 0 0 6px;
+    }
+    .doc-agenda-row {
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 4px 12px;
+      margin-bottom: 4px;
+      font-size: 12px;
+    }
+    .doc-agenda-row .lbl {
+      font-family: "Quicksand", Verdana, sans-serif;
+      font-weight: 700;
+      font-size: 10.5px;
+      letter-spacing: .3px;
+      text-transform: uppercase;
+      color: #444;
+      padding-top: 1px;
+    }
+    .doc-agenda-row .val {
+      white-space: pre-wrap;
+      color: #111;
+    }
+
+    .doc-note-box {
+      border: 1px solid #bbb;
+      background: #fafafa;
+      padding: 10px 12px;
+      white-space: pre-wrap;
+      font-size: 12px;
+      color: #111;
+    }
+
+    .doc-empty {
+      font-size: 11.5px;
+      font-style: italic;
+      color: #666;
+      padding: 6px 2px;
+    }
+
+    .doc-signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 40px;
+      page-break-inside: avoid;
+    }
+    .doc-signature {
+      border-top: 1px solid #111;
+      padding-top: 6px;
+      font-size: 11px;
+      color: #333;
+    }
+    .doc-signature strong {
+      display: block;
+      font-family: "Quicksand", Verdana, sans-serif;
+      font-size: 10.5px;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      color: #111;
+      margin-bottom: 2px;
+    }
+
+    .doc-footer {
+      margin-top: 30px;
+      padding-top: 10px;
+      border-top: 1px solid #bbb;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 10px;
+      color: #666;
+      font-family: "Quicksand", Verdana, sans-serif;
     }
 
     #scrollToTopBtn {
@@ -525,6 +669,16 @@
       .action-buttons {
         justify-content: center;
       }
+      .preview-content {
+        padding: 28px 22px;
+      }
+      .doc-agenda-row {
+        grid-template-columns: 1fr;
+      }
+      .doc-signatures {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
     }
 
     @media (max-width: 1000px) {
@@ -550,73 +704,78 @@
       .repeat-card { padding: 13px; }
       .repeat-top { align-items: flex-start; }
       .modal-overlay { padding: 10px; }
-      .modal-body { padding: 14px; }
+      .modal-body { padding: 10px; }
       .modal-footer { flex-wrap: wrap; }
+      .preview-content { padding: 20px 14px; }
+    }
+
+    /* ---------- Print / PDF ---------- */
+    #printRoot {
+      display: none;
     }
 
     @media print {
-      body {
+      html, body {
         background: #fff !important;
         margin: 0 !important;
         padding: 0 !important;
+        width: auto !important;
+        height: auto !important;
       }
-      .navbar,
-      .mom-header,
-      .form-panel,
-      #scrollToTopBtn,
-      .action-buttons,
-      footer,
-      .toast,
-      .modal-overlay {
+
+      /* Hide the entire app UI, including the modal */
+      body > *:not(#printRoot) {
         display: none !important;
       }
-      .container {
-        max-width: 100% !important;
+
+      #printRoot {
+        display: block !important;
+        width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
       }
-      .preview-content {
-        color: #000 !important;
-      }
-      .preview-content h2 {
-        color: #000 !important;
-        border-bottom: 2px solid #000 !important;
-      }
-      .preview-meta {
-        background: #f0f0f0 !important;
-        border-left: 3px solid #000 !important;
-        color: #000 !important;
-      }
-      .preview-meta strong {
-        color: #000 !important;
-      }
-      .preview-section h3 {
-        color: #000 !important;
-      }
-      .preview-section p {
-        background: #fff !important;
-        border: 1px solid #ccc !important;
-        color: #000 !important;
-      }
-      .preview-content th {
-        background: #f0f0f0 !important;
-        color: #000 !important;
-      }
-      .preview-content td {
+
+      #printRoot .preview-content {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
         background: #fff !important;
         color: #000 !important;
-        border-bottom: 1px solid #ccc !important;
+        font-size: 11pt !important;
+        line-height: 1.45 !important;
       }
-      .preview-content .empty-note {
-        background: #f0f0f0 !important;
-        color: #666 !important;
+
+      #printRoot .doc-agenda-row {
+        grid-template-columns: 120px 1fr !important;
       }
-      .preview-content .doc-footer {
-        color: #666 !important;
+      #printRoot .doc-signatures {
+        grid-template-columns: 1fr 1fr !important;
       }
+
+      #printRoot table,
+      #printRoot .doc-table,
+      #printRoot .doc-meta-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        page-break-inside: auto;
+      }
+      #printRoot tr,
+      #printRoot .doc-agenda-item,
+      #printRoot .doc-signatures {
+        page-break-inside: avoid;
+      }
+      #printRoot .doc-section-title {
+        page-break-after: avoid;
+      }
+
       @page {
         size: A4;
-        margin: 12mm;
+        margin: 14mm 12mm;
       }
     }
   </style>
@@ -653,9 +812,6 @@
         </button>
         <button class="btn success" onclick="exportToPDF()">
           <i class="fas fa-file-pdf"></i> Export PDF
-        </button>
-        <button class="btn warning" onclick="printPreview()">
-          <i class="fas fa-print"></i> Print
         </button>
         <button class="btn secondary" onclick="clearForm()">
           <i class="fas fa-eraser"></i> Clear Form
@@ -774,13 +930,13 @@
         <button class="btn success" onclick="exportToPDF()">
           <i class="fas fa-file-pdf"></i> Export PDF
         </button>
-        <button class="btn warning" onclick="printPreview()">
-          <i class="fas fa-print"></i> Print
-        </button>
         <button class="btn secondary" onclick="closePreviewDialog()">Close</button>
       </div>
     </div>
   </div>
+
+  <!-- Dedicated print-only document root -->
+  <div id="printRoot"></div>
 
   <button onclick="scrollToTop()" id="scrollToTopBtn" title="Go to top"></button>
   <div id="toast" class="toast"></div>
@@ -811,6 +967,21 @@
       if (!d) return '—';
       return new Date(d + 'T00:00:00').toLocaleDateString(undefined, {
         day: '2-digit', month: 'short', year: 'numeric'
+      });
+    }
+
+    function enableDatePickerOnClick() {
+      document.querySelectorAll('input[type="date"]').forEach(input => {
+        if (input.dataset.pickerBound) return;
+        input.dataset.pickerBound = '1';
+
+        input.addEventListener('click', function () {
+          if (typeof this.showPicker === 'function') {
+            try { this.showPicker(); } catch (e) { /* ignore */ }
+          } else {
+            this.focus();
+          }
+        });
       });
     }
 
@@ -982,6 +1153,7 @@
           </div>
         </div>
       `).join('');
+      enableDatePickerOnClick();
     }
 
     function removeAction(id) {
@@ -1015,99 +1187,143 @@
       const ref = m.reference || 'MOM-' + new Date().getFullYear() + '-___';
       const statusLabel = m.status || 'Draft';
 
-      const metaParts = [];
-      if (m.date) metaParts.push(`<strong>Date:</strong> ${fmtDate(m.date)}`);
-      if (m.time) metaParts.push(`<strong>Time:</strong> ${esc(m.time)}`);
-      if (m.venue) metaParts.push(`<strong>Venue:</strong> ${esc(m.venue)}`);
-      if (m.chair) metaParts.push(`<strong>Chairperson:</strong> ${esc(m.chair)}`);
-      if (m.secretary) metaParts.push(`<strong>Prepared by:</strong> ${esc(m.secretary)}`);
-      const metaHtml = metaParts.length
-        ? `<div class="preview-meta">${metaParts.join(' &nbsp;|&nbsp; ')}</div>`
-        : '';
+      const metaRows = [];
+      metaRows.push(`<tr><td class="k">Meeting Type</td><td>${esc(m.meetingType || '—')}</td>
+                     <td class="k">Status</td><td>${esc(statusLabel)}</td></tr>`);
+      metaRows.push(`<tr><td class="k">Date</td><td>${fmtDate(m.date)}</td>
+                     <td class="k">Time</td><td>${esc(m.time || '—')}</td></tr>`);
+      metaRows.push(`<tr><td class="k">Venue / Platform</td><td colspan="3">${esc(m.venue || '—')}</td></tr>`);
+      metaRows.push(`<tr><td class="k">Chairperson</td><td>${esc(m.chair || '—')}</td>
+                     <td class="k">Minutes Prepared By</td><td>${esc(m.secretary || '—')}</td></tr>`);
+      metaRows.push(`<tr><td class="k">Next Meeting</td><td colspan="3">${fmtDate(m.nextMeeting)}</td></tr>`);
 
       const attendeeRows = m.attendees
         .filter(a => a.name || a.department)
         .map((a, i) => `<tr>
-          <td>${i + 1}</td>
+          <td class="center">${i + 1}</td>
           <td>${esc(a.name || '—')}</td>
           <td>${esc(a.department || '—')}</td>
-          <td>${esc(a.attendance)}</td>
+          <td class="center">${esc(a.attendance)}</td>
         </tr>`).join('');
       const attendeeSection = attendeeRows
-        ? `<table><thead><tr><th style="width:6%">No.</th><th>Name</th><th>Department / Organisation</th><th>Attendance</th></tr></thead><tbody>${attendeeRows}</tbody></table>`
-        : '<div class="empty-note">No attendees recorded.</div>';
+        ? `<table class="doc-table">
+             <thead>
+               <tr>
+                 <th style="width:7%">No.</th>
+                 <th style="width:33%">Name</th>
+                 <th>Department / Organisation</th>
+                 <th style="width:18%">Attendance</th>
+               </tr>
+             </thead>
+             <tbody>${attendeeRows}</tbody>
+           </table>`
+        : '<div class="doc-empty">No attendees recorded.</div>';
 
       const agendaItems = m.agendas
         .filter(a => a.topic || a.discussion || a.decision || a.notes)
         .map((a, i) => {
-          const parts = [];
-          if (a.discussion) parts.push(`<p><strong>Discussion:</strong> ${esc(a.discussion)}</p>`);
-          if (a.decision) parts.push(`<p><strong>Decision / Resolution:</strong> ${esc(a.decision)}</p>`);
-          if (a.notes) parts.push(`<p><strong>Notes:</strong> ${esc(a.notes)}</p>`);
-          return `<div class="preview-section" style="margin-bottom:10px;">
-            <h3>${i + 1}. ${esc(a.topic || 'Agenda item')}</h3>
-            ${parts.join('') || '<p>—</p>'}
+          const rows = [];
+          if (a.discussion) rows.push(
+            `<div class="doc-agenda-row"><div class="lbl">Discussion</div><div class="val">${esc(a.discussion)}</div></div>`);
+          if (a.decision) rows.push(
+            `<div class="doc-agenda-row"><div class="lbl">Decision / Resolution</div><div class="val">${esc(a.decision)}</div></div>`);
+          if (a.notes) rows.push(
+            `<div class="doc-agenda-row"><div class="lbl">Additional Notes</div><div class="val">${esc(a.notes)}</div></div>`);
+          return `<div class="doc-agenda-item">
+            <div class="doc-agenda-head">${i + 1}. ${esc(a.topic || 'Agenda item')}</div>
+            ${rows.join('') || '<div class="doc-empty">No details recorded.</div>'}
           </div>`;
         }).join('');
-      const agendaSection = agendaItems || '<div class="empty-note">No agenda items recorded.</div>';
+      const agendaSection = agendaItems || '<div class="doc-empty">No agenda items recorded.</div>';
 
       const actionRows = m.actions
         .filter(a => a.task)
         .map((a, i) => `<tr>
-          <td>${i + 1}</td>
+          <td class="center">${i + 1}</td>
           <td>${esc(a.task)}</td>
           <td>${esc(a.owner || '—')}</td>
-          <td>${fmtDate(a.due)}</td>
-          <td>${esc(a.priority)}</td>
-          <td>${esc(a.status)}</td>
+          <td class="center nowrap">${fmtDate(a.due)}</td>
+          <td class="center">${esc(a.priority)}</td>
+          <td class="center">${esc(a.status)}</td>
         </tr>`).join('');
       const actionSection = actionRows
-        ? `<table><thead><tr><th>No.</th><th>Action Required</th><th>Person Responsible</th><th>Due Date</th><th>Priority</th><th>Status</th></tr></thead><tbody>${actionRows}</tbody></table>`
-        : '<div class="empty-note">No action items recorded.</div>';
+        ? `<table class="doc-table">
+             <thead>
+               <tr>
+                 <th style="width:5%">No.</th>
+                 <th>Action Required</th>
+                 <th style="width:18%">Person Responsible</th>
+                 <th style="width:13%">Due Date</th>
+                 <th style="width:10%">Priority</th>
+                 <th style="width:12%">Status</th>
+               </tr>
+             </thead>
+             <tbody>${actionRows}</tbody>
+           </table>`
+        : '<div class="doc-empty">No action items recorded.</div>';
 
-      const remarksSection = m.remarks
-        ? `<div class="preview-section">
-            <h3><i class="fas fa-pen"></i> Additional Notes</h3>
-            <p>${esc(m.remarks)}</p>
-          </div>`
-        : '';
-
-      const nextSection = m.nextMeeting
-        ? `<div class="preview-section">
-            <h3><i class="fas fa-calendar-alt"></i> Next Meeting</h3>
-            <p>${fmtDate(m.nextMeeting)}</p>
-          </div>`
+      const remarksBlock = m.remarks
+        ? `<div class="doc-section">
+             <div class="doc-section-title">General Remarks / Closing Notes</div>
+             <div class="doc-note-box">${esc(m.remarks)}</div>
+           </div>`
         : '';
 
       return `
-        <h2><i class="fas fa-clipboard-check" style="margin-right:8px; color:#5dade2;"></i>${esc(title)}</h2>
-        <div style="font-size:12px; color:#9aa9b8; margin-bottom:10px;">
-          <strong>Reference:</strong> ${esc(ref)} &nbsp;|&nbsp;
-          <strong>Status:</strong> ${esc(statusLabel)}
+        <div class="doc-letterhead">
+          <div class="doc-brand">
+            <img src="Vispiv.png" alt="Vispiv" onerror="this.style.display='none'" />
+            <div class="doc-brand-text">
+              <strong>Vispiv Collectives</strong>
+              <span>Vispiv Help Tools</span>
+            </div>
+          </div>
+          <div class="doc-docref">
+            <div><strong>Reference:</strong> ${esc(ref)}</div>
+            <div><strong>Status:</strong> ${esc(statusLabel)}</div>
+            <div><strong>Generated:</strong> ${fmtDate(new Date().toISOString().slice(0,10))}</div>
+          </div>
         </div>
-        ${metaHtml}
 
-        <div class="preview-section">
-          <h3><i class="fas fa-users"></i> Attendance</h3>
+        <div class="doc-title">Minutes of Meeting</div>
+        <div class="doc-subtitle">${esc(title)}</div>
+
+        <div class="doc-section">
+          <div class="doc-section-title">Meeting Information</div>
+          <table class="doc-meta-table">${metaRows.join('')}</table>
+        </div>
+
+        <div class="doc-section">
+          <div class="doc-section-title">1. Attendance</div>
           ${attendeeSection}
         </div>
 
-        <div class="preview-section">
-          <h3><i class="fas fa-list-ul"></i> Agenda & Discussion</h3>
+        <div class="doc-section">
+          <div class="doc-section-title">2. Agenda &amp; Discussion</div>
           ${agendaSection}
         </div>
 
-        <div class="preview-section">
-          <h3><i class="fas fa-tasks"></i> Action Items</h3>
+        <div class="doc-section">
+          <div class="doc-section-title">3. Action Items</div>
           ${actionSection}
         </div>
 
-        ${remarksSection}
-        ${nextSection}
+        ${remarksBlock}
+
+        <div class="doc-signatures">
+          <div class="doc-signature">
+            <strong>Prepared By</strong>
+            ${esc(m.secretary || '____________________')}
+          </div>
+          <div class="doc-signature">
+            <strong>Approved By (Chairperson)</strong>
+            ${esc(m.chair || '____________________')}
+          </div>
+        </div>
 
         <div class="doc-footer">
-          <i class="fas fa-check-circle" style="color:#28a745;"></i>
-          Minutes generated via Vispiv Help Tools
+          <span>Minutes generated via Vispiv Help Tools</span>
+          <span>${esc(ref)}</span>
         </div>
       `;
     }
@@ -1162,12 +1378,18 @@
         alert('Please enter the meeting title and date before exporting.');
         return;
       }
-      document.getElementById('previewContent').innerHTML = buildPreviewHtml();
-      window.print();
-    }
 
-    function printPreview() {
-      exportToPDF();
+      const html = buildPreviewHtml();
+
+      // Fill the print-only root
+      const printRoot = document.getElementById('printRoot');
+      printRoot.innerHTML = `<div class="preview-content">${html}</div>`;
+
+      // Keep the preview in sync
+      document.getElementById('previewContent').innerHTML = html;
+
+      // Open the browser print dialog (Save as PDF or print)
+      window.print();
     }
 
     function scrollToTop() {
@@ -1190,6 +1412,7 @@
       addAttendee({});
       addAgenda({});
       addAction({});
+      enableDatePickerOnClick();
     });
   </script>
 </body>
