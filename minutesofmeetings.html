@@ -1411,6 +1411,12 @@
         return;
       }
 
+      // Build DDMMYY date stamp from m.date (YYYY-MM-DD)
+      const d = (m.date || '').slice(0, 10);
+      const [yyyy, mm, dd] = d.split('-');
+      const dateStamp = (dd && mm && yyyy) ? `${dd}${mm}${yyyy.slice(2)}` : '000000';
+      const baseName = `MinutesofMeetings_${dateStamp}`;
+
       const html = buildPreviewHtml();
 
       const printRoot = document.getElementById('printRoot');
@@ -1424,7 +1430,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `VispivMOM${m.date || 'export'}.json`;
+        a.download = `${baseName}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -1433,8 +1439,11 @@
         console.warn('Sidecar JSON failed', e);
       }
 
-      // Open the browser print dialog → "Save as PDF"
+      // Set document title so the browser uses it as the PDF filename in "Save as PDF"
+      const prevTitle = document.title;
+      document.title = baseName;
       window.print();
+      document.title = prevTitle;
     }
 
     /* ---------- Import: accepts .json sidecar or legacy metadata-embedded .pdf ---------- */
